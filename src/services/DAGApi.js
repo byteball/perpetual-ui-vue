@@ -214,6 +214,14 @@ export async function getAssetBySymbol(symbol) {
   }
 }
 
+export function getErrorMessage(error) {
+  const value = error?.error ?? error;
+  const message = value?.message ?? value;
+  return typeof message === "string" && message.trim()
+    ? message
+    : "Unexpected response from Obyte.";
+}
+
 export async function executeAAGetter(aa, getter, args, returnError, returnAA) {
   const key = `${aa}_${getter}`;
   if (getterCache.exists(key)) return getterCache.getValue(key);
@@ -236,7 +244,7 @@ export async function executeAAGetter(aa, getter, args, returnError, returnAA) {
     }
     return result;
   } catch (e) {
-    if (returnError) return { error: e };
+    if (returnError) return { error: getErrorMessage(e) };
     return null;
   }
 }

@@ -13,7 +13,11 @@ import TooltipComponent from "@/components/TooltipComponent.vue";
 import VoteInput from "@/components/inputs/VoteInput.vue";
 import { generateLink } from "@/utils/generateLink";
 import Client from "@/services/Obyte";
-import { getAssetMetadata, getAssetMetadataByArray } from "@/services/DAGApi";
+import {
+  getAssetMetadata,
+  getAssetMetadataByArray,
+  getErrorMessage,
+} from "@/services/DAGApi";
 import { getAddressByBaseAA } from "@/utils/addressUtils";
 import { ADDRESSES, fullExplorerUrlForAddress } from "@/config";
 import BackButtonComponent from "@/components/BackButtonComponent.vue";
@@ -104,7 +108,7 @@ async function checkAAForAlreadyExisting() {
   });
 
   if (result[0].response.error) {
-    const error = result[0].response.error;
+    const error = getErrorMessage(result[0].response.error);
     if (!error.startsWith("such an AA already exists")) {
       existsError.value = error;
       return;
